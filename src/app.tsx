@@ -56,7 +56,7 @@ export default function App() {
   const [volume, setVolume] = useState(0.5);
   const [progresso, setProgresso] = useState(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const [secretClicks, setSecretClicks] = useState(0);
+  const [, setSecretClicks] = useState(0);
   const [showAdmin, setShowAdmin] = useState(false);
 
   useEffect(() => {
