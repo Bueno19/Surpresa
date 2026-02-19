@@ -1,0 +1,520 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-dark: #0a030d;
+  --pink-glow: #ff4d85;
+  --pink-dark: #d8386b;
+  --text-main: #ffffff;
+  --text-muted: #c9b6c5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Fundo Animado com Gradientes */
+.background-animado {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(255, 77, 133, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(138, 43, 226, 0.12), transparent 40%);
+  z-index: -2;
+}
+
+/* Container que segura tudo no meio da tela */
+.container-principal {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centraliza horizontalmente */
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* A coluna central onde fica o conteúdo (imita um celular no PC) */
+.conteudo-surreal {
+  width: 100%;
+  max-width: 480px; /* Largura perfeita para não ficar esticado */
+  margin: 0 auto;   /* O SEGREDO DO ALINHAMENTO: centraliza a caixa! */
+  padding: 20px;
+  z-index: 10;
+  padding-bottom: 120px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Efeito de Vidro Aprimorado */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+/* Textos */
+h1, h2, h3 { font-family: 'Playfair Display', serif; font-weight: 400; margin: 0; }
+.titulo-intro { font-size: 2.2rem; margin-bottom: 0.5rem; text-align: center; }
+.subtitulo-intro { color: var(--text-muted); font-weight: 300; margin-bottom: 2rem; text-align: center; }
+.card-padding { padding: 2rem; margin-bottom: 2rem; width: 100%; }
+.titulo-card { font-size: 1.5rem; color: var(--pink-glow); margin-bottom: 0.5rem; text-align: center;}
+.texto-mutado { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; text-align: center;}
+
+/* BOTÕES SUPERIORES */
+.btn-revelar {
+  padding: 1rem 2.5rem;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(255, 77, 133, 0.2);
+  animation: respirar 3s infinite alternate;
+}
+.btn-revelar:hover {
+  background: rgba(255, 77, 133, 0.2);
+  border-color: var(--pink-glow);
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 77, 133, 0.4);
+}
+
+@keyframes respirar {
+  0% { box-shadow: 0 0 15px rgba(255, 77, 133, 0.2); }
+  100% { box-shadow: 0 0 35px rgba(255, 77, 133, 0.6); }
+}
+
+/* ------------------------------------- */
+/* LINHA DO TEMPO (NOVIDADE!)            */
+/* ------------------------------------- */
+.timeline-container {
+  position: relative;
+  margin: 20px 0;
+  padding-left: 15px;
+}
+/* A linha vertical */
+.timeline-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 24px; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--pink-glow), rgba(255,77,133,0.1));
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 45px;
+  margin-bottom: 30px;
+}
+/* A bolinha na linha */
+.timeline-dot {
+  position: absolute;
+  left: 3px; top: 5px;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--pink-glow);
+  box-shadow: 0 0 10px var(--pink-glow);
+  border: 2px solid var(--bg-dark);
+}
+
+.timeline-date {
+  font-size: 0.8rem;
+  color: var(--pink-glow);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.timeline-title {
+  font-size: 1.2rem;
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.timeline-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 16px;
+  margin-top: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ------------------------------------- */
+
+/* Player Customizado */
+.player-box {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 1.5rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.circulo-musica {
+  width: 3.5rem; height: 3.5rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink-glow), #8a2be2);
+  display: flex; justify-content: center; align-items: center;
+  animation: spin 4s linear infinite;
+}
+.player-text p { margin: 0; text-align: left; }
+.player-title { color: white; font-weight: 500; font-size: 1.1rem;}
+.player-sub { color: var(--text-muted); font-size: 0.8rem; }
+
+/* Botão Final */
+.btn-final {
+  width: 100%;
+  padding: 1.2rem;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff2a6d, var(--pink-dark));
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  box-shadow: 0 10px 25px rgba(255, 77, 133, 0.4);
+  font-size: 1.1rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.msg-sucesso { color: var(--pink-glow); font-size: 0.9rem; margin-top: 1.2rem; font-weight: 500;}
+
+/* Utilidades */
+.girar { animation: spin 4s linear infinite; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Partículas Mágicas Flutuantes */
+.particula {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1;
+  animation: flutuar 10s linear infinite;
+}
+@keyframes flutuar {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--pink-dark); border-radius: 10px; }
+
+/* ========================================= */
+/* ESTILOS DO MINI-SPOTIFY (Player)          */
+/* ========================================= */
+.spotify-player {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+}
+
+.spotify-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.spotify-controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.btn-circle {
+  background: var(--pink-glow);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  color: white;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 15px rgba(255, 77, 133, 0.4);
+}
+.btn-circle:hover { transform: scale(1.1); }
+
+/* Barras de Deslizamento (Sliders) Customizadas */
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+input[type=range]:focus { outline: none; }
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+input[type=range]::-webkit-slider-thumb {
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: var(--pink-glow);
+  cursor: pointer;
+  -webkit-appearance: none;
+  margin-top: -4px;
+  box-shadow: 0 0 10px rgba(255, 77, 133, 0.8);
+}
+
+/* ========================================= */
+/* EFEITOS DE RETENÇÃO DE TEMPO E MISTÉRIO   */
+/* ========================================= */
+
+/* Mensagens Interativas */
+.msg-carrossel-container {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn-proxima-msg {
+  background: rgba(255, 77, 133, 0.2);
+  border: 1px solid var(--pink-glow);
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+.btn-proxima-msg:hover {
+  background: var(--pink-glow);
+  transform: scale(1.05);
+}
+
+/* Memórias Bloqueadas */
+.memoria-oculta {
+  filter: blur(8px) grayscale(50%);
+  opacity: 0.4;
+  pointer-events: none;
+  transition: all 1s ease-out;
+  user-select: none;
+}
+
+.memoria-revelada {
+  filter: blur(0) grayscale(0);
+  opacity: 1;
+  transition: all 1.5s ease-in;
+}
+
+.overlay-bloqueio {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 3, 13, 0.6);
+  border-radius: 16px;
+  z-index: 5;
+  cursor: pointer;
+  transition: opacity 0.5s;
+}
+.overlay-bloqueio:hover .btn-desbloquear {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(255, 77, 133, 0.6);
+}
+
+.btn-desbloquear {
+  background: linear-gradient(135deg, #ff2a6d, var(--pink-dark));
+  border: none;
+  padding: 12px 24px;
+  border-radius: 30px;
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: all 0.3s;
+}
+
+/* ========================================= */
+/* ESTILOS DA SEÇÃO "COISAS QUE AMO"         */
+/* ========================================= */
+.grid-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.detalhe-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 77, 133, 0.15);
+  border-left: 4px solid var(--pink-glow);
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  transition: transform 0.3s ease;
+}
+
+.detalhe-card:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.detalhe-icone {
+  background: rgba(255, 77, 133, 0.1);
+  padding: 12px;
+  border-radius: 50%;
+  color: var(--pink-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.detalhe-titulo {
+  color: white;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.detalhe-texto {
+  color: #e8dae3;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========================================= */
+/* ESTILOS DO CONTADOR DE TEMPO (LIVE)       */
+/* ========================================= */
+.contador-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.contador-box {
+  background: rgba(255, 77, 133, 0.08);
+  border: 1px solid rgba(255, 77, 133, 0.2);
+  border-radius: 12px;
+  padding: 15px 5px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(5px);
+  box-shadow: inset 0 0 15px rgba(255, 77, 133, 0.1);
+}
+
+.contador-numero {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white;
+  font-family: 'Playfair Display', serif;
+  text-shadow: 0 0 10px rgba(255, 77, 133, 0.6);
+  line-height: 1;
+}
+
+.contador-label {
+  font-size: 0.65rem;
+  color: var(--pink-glow);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+/* ========================================= */
+/* AJUSTES FINOS PARA CELULARES PEQUENOS     */
+/* ========================================= */
+@media (max-width: 480px) {
+  .titulo-intro { font-size: 1.8rem; }
+  .card-padding { padding: 1.5rem; margin-bottom: 20px; }
+  
+  /* Ajusta o contador para não quebrar a linha */
+  .contador-numero { font-size: 1.4rem; }
+  .contador-label { font-size: 0.55rem; }
+  .contador-box { padding: 10px 2px; }
+
+  /* Ajusta a linha do tempo */
+  .timeline-container::before { left: 15px; }
+  .timeline-item { padding-left: 35px; }
+  .timeline-dot { left: 8px; width: 12px; height: 12px; }
+}
+
+/* ========================================= */
+/* ESTILOS DA SEÇÃO "CONFISSÕES" (ACORDEÃO)  */
+/* ========================================= */
+.confissao-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 77, 133, 0.2);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.confissao-card:hover {
+  background: rgba(255, 77, 133, 0.08);
+  border-color: var(--pink-glow);
+  transform: translateX(5px);
+}
+
+.confissao-pergunta {
+  color: white;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 500;
+  gap: 10px;
+}
+
+.confissao-resposta {
+  color: #e8dae3;
+  font-size: 0.85rem;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-style: italic;
+  line-height: 1.6;
+}
